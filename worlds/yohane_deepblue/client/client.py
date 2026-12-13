@@ -217,6 +217,12 @@ class YohaneDeepblueContext(CommonContext):
         await self.send_connect(game=self.game)
 
     async def game_watcher(self):
+        self.on_print_json({
+            "data": [{
+                "text": "The python based client is Deprecated. Please switch to the dll client instead.",
+                "type": "color",
+                "color": "orange"
+        }]})
         while not self.exit_event.is_set():
             if self.game_connected and self.connection_status == ConnectionStatus.CONNECTED and self.valid_slot:
                 if ((self.deathlink_enabled and f"DeathLink{self.death_link_group}" not in self.tags) or
