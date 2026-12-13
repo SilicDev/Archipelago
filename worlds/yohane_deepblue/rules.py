@@ -217,7 +217,7 @@ def set_chest_rules(world: World) -> None:
     world.set_rule(world.get_location(LocationNames.sunken_volcano_next_to_first_save_room_chest), gloves_rule)
     world.set_rule(world.get_location(LocationNames.soarshoes_obligatory_issue_room_chest), soarshoes_rule)
     world.set_rule(world.get_location(LocationNames.tonosamas_parts_room_chest),
-                   (whip_weapon_rule | dia_rule | upgraded_hanamaru_rule | mari_rule))
+                   (whip_weapon_rule | dia_rule | upgraded_hanamaru_rule | mari_rule) & kanan_rule)
 
     # Shipwreck
     world.set_rule(world.get_location(LocationNames.final_guard_room_chest), you_rule)
