@@ -30,6 +30,7 @@ from .options import EarlyChikaBlockMoved, EnableYouSkips, InfernalAltarAccess, 
 you_enabled_filter = [OptionFilter(EnableYouSkips, EnableYouSkips.option_true)]
 chika_blocks_filter = [OptionFilter(EarlyChikaBlockMoved, EarlyChikaBlockMoved.option_false)]
 easy_mode_filter = [OptionFilter(LogicDifficulty, LogicDifficulty.option_easy)]
+not_easy_mode_filter = [OptionFilter(LogicDifficulty, LogicDifficulty.option_easy, "ne")]
 boss_goal_filter = [OptionFilter(InfernalAltarAccess, InfernalAltarAccess.option_bosses)]
 non_boss_goal_filter = [OptionFilter(InfernalAltarAccess, InfernalAltarAccess.option_bosses, "ne")]
 

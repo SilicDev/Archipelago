@@ -65,7 +65,7 @@ class TestAccessibilityDefault(YohaneDeepblueTestBase):
 
 class TestAccessibilityHardLogic(YohaneDeepblueTestBase):
     options = {
-        "logic_difficulty": LogicDifficulty.option_hard
+        "logic_difficulty": LogicDifficulty.option_hard,
     }
 
     def test_location_count(self) -> None:
@@ -122,7 +122,7 @@ class TestAccessibilityHardLogic(YohaneDeepblueTestBase):
 
 class TestChikaBlocksNotMoved(YohaneDeepblueTestBase):
     options = {
-        "early_chika_blocks_moved": False
+        "early_chika_blocks_moved": False,
     }
 
     def test_location_count(self) -> None:
@@ -211,7 +211,18 @@ class TestChikaBlocksNotMoved(YohaneDeepblueTestBase):
 
 class TestCraftSanity(TestAccessibilityDefault):
     options = {
-        "craftsanity": True
+        "craftsanity": True,
+    }
+
+    def test_location_count(self) -> None:
+        self.assertEqual(len(list(self.multiworld.get_locations())), 175 + 1)
+
+
+
+class TestCraftSanityHard(TestAccessibilityHardLogic):
+    options = {
+        "craftsanity": True,
+        "logic_difficulty": LogicDifficulty.option_hard,
     }
 
     def test_location_count(self) -> None:
